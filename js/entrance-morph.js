@@ -77,39 +77,39 @@
   ]];
   const ribbons = document.querySelector('#morph-ribbons');
   const paths = [...ribbons.querySelectorAll('path')];
-  const sideways = [-1, 1].map(side => serif.map((value, index) =>
-    index % 2 === 0 ? side * (36 - serif[index + 1]) : side * serif[index - 1]
-  ));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function ease(t) {
+    t = Math.max(0, Math.min(t, 1));
+    return t * t * (3 - 2 * t);
+  }
 
-  window.paintEntranceRibbons = (x, y, progress) => {
-    const showing = progress > 0 && progress < 1;
-    ribbons.style.visibility = showing ? 'visible' : 'hidden';
-    if (!showing) return;
-
-    ribbons.style.left = `${x}px`;
-    ribbons.style.top = `${y}px`;
-    // Round off the serifs while the curves are separate, then join the ends.
-    // This keeps the edges of the letters from crossing their own outlines.
-    const shaping = progress < 0.38;
-    const position = shaping ? progress / 0.38 : (progress - 0.38) / 0.62;
-    const eased = position * position * (3 - 2 * position);
+  // Use the same two outlines in both directions. Their end positions come
+  // from the live heading so the letters find their targets even on two lines.
+  window.paintEntranceRibbons = (center, targets, turn, form, travel) => {
+    const shaping = ease(form / .38);
+    const joining = ease((form - .38) / .62);
+    ribbons.style.fill = `color-mix(in srgb, var(--wine), var(--gold) ${form * 100}%)`;
     paths.forEach((path, index) => {
-      const start = shaping ? sideways[index] : curved[index];
-      const end = shaping ? curved[index] : joined[index];
-      const gold = progress * (index === 0 ? progress : 1) * 100;
-      path.style.fill = `color-mix(in srgb, var(--wine), var(--gold) ${gold}%)`;
-      // Give the turning curve an arc as it changes direction so it retains
-      // some curvature at the midpoint. Apply the same arc to both edges.
-      const lift = !shaping && index === 1 ? 23 * Math.sin(Math.PI * eased) : 0;
+      const side = index === 0 ? -1 : 1;
+      const angle = side * turn * (1 - travel) * Math.PI / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const target = targets[index];
+      const scale = lerp(center.scale, target.size / 70, travel);
+      const x = lerp(center.x + side * lerp(56, 36, turn) * center.scale, target.x, travel);
+      const y = lerp(center.y, target.y, travel);
+      const curve = curved[index];
+      const loop = joined[index];
       let outline = '';
-      for (let i = 0; i < start.length; i += 2) {
-        const px = start[i] + (end[i] - start[i]) * eased;
-        const edgePosition = Math.min(i, start.length - 2 - i) / (start.length / 2 - 2);
-        const py = start[i + 1] + (end[i + 1] - start[i + 1]) * eased
-          - lift * Math.sin(Math.PI * edgePosition);
-        outline += `${i === 0 ? 'M' : 'L'}${px.toFixed(2)} ${py.toFixed(2)}`;
+      for (let j = 0; j < serif.length; j += 2) {
+        const sx = serif[j], sy = serif[j + 1];
+        const px = x + (sx * cos - sy * sin) * scale;
+        const py = y + (sx * sin + sy * cos) * scale;
+        const arcX = center.x + lerp(curve[j], loop[j], joining) * center.scale;
+        const arcY = center.y + lerp(curve[j + 1], loop[j + 1], joining) * center.scale;
+        outline += `${j ? 'L' : 'M'}${lerp(px, arcX, shaping).toFixed(2)} ${lerp(py, arcY, shaping).toFixed(2)}`;
       }
-      path.setAttribute('d', `${outline}Z`);
+      path.setAttribute('d', outline + 'Z');
     });
   };
 })();

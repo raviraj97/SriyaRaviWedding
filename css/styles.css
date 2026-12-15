@@ -1392,12 +1392,12 @@ to {
   padding:0 8px}
 
 .night-story {
-  background:#24141f;
+  background:#301826;
   color:#fff4df}
 .celebrations {
   padding:0;
   max-width:none;
-  background:linear-gradient(#421c29 0%,#321a29 55%,#24141f 100%)}
+  background:linear-gradient(#40232f, #361b27 70%, #301826)}
 .section-title {
   background:var(--paper);
   padding:0 24px 65px;
@@ -1427,12 +1427,12 @@ to {
   position:relative;
   overflow:hidden;
   text-align:center;
-  background:linear-gradient(#421c29,#321a29 45%,#24141f);
+  background:linear-gradient(#3b202b,#361b27);
   --dusk:1}
 .dusk-wash {
   position:absolute;
   inset:0;
-  background:#421c29;
+  background:#3b202b;
   opacity:calc(1 - var(--dusk));
   pointer-events:none}
 .thread-line {
@@ -1883,55 +1883,6 @@ html:not(.motion-ready) .door-chapter {
   white-space:nowrap;
   border:0}
 
-.portrait-section {
-  max-width:980px;
-  margin:0 auto;
-  padding:90px 36px 35px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:center;
-  gap:65px}
-.portrait-caption .eyebrow {
-  font-size:11px}
-.portrait-caption h2 {
-  font:clamp(37px,4.4vw,55px)/1.15 var(--serif);
-  color:var(--wine)}
-.portrait-caption>p:last-child {
-  font:30px/1.3 var(--serif);
-  color:var(--wine);
-  margin-top:28px}
-.portrait-caption i {
-  color:var(--gold);
-  font:italic .7em Georgia,serif}
-.couple-portrait {
-  margin:0;
-  padding:10px;
-  border:1px solid #b99960;
-  position:relative;
-  background:#fffaf0}
-.couple-portrait img {
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:3/4;
-  object-fit:contain}
-.couple-portrait figcaption {
-  text-align:center;
-  font:12px/1.5 var(--sans);
-  color:var(--muted);
-  padding:12px 4px 2px;
-  letter-spacing:.8px}
-.motion-ready .portrait-section {
-  opacity:0;
-  transform:translateY(28px)}
-.motion-ready .portrait-section.is-revealed {
-  animation:portrait-arrival 1.2s ease-out both}
-@keyframes portrait-arrival {
-  to {
-  opacity:1;
-  transform:translateY(0)}
-}
-
 html[lang="te"] {
   --serif:'Telugu Sangam MN','Nirmala UI','Gautami',sans-serif;
   --sans:'Telugu Sangam MN','Nirmala UI','Gautami',sans-serif}
@@ -1954,7 +1905,7 @@ html[lang="te"] .hero-names .eyebrow {
 html[lang="te"] .hero-date {
   margin-top:8px}
 
-html[lang="te"] .portrait-caption h2,html[lang="te"] .section-title h2,html[lang="te"] .welcome h2,html[lang="te"] .closing h2 {
+html[lang="te"] .section-title h2,html[lang="te"] .welcome h2,html[lang="te"] .closing h2 {
   font-size:clamp(26px,3.7vw,42px)}
 
 html[lang="te"] .event h3 {
@@ -1986,28 +1937,9 @@ html[lang="te"] .signature {
 .guest-controls {
   right:12px;
   top:14px}
-.portrait-section {
-  gap:28px;
-  padding:65px 24px 25px}
-.portrait-caption h2 {
-  font-size:38px}
 }
 
 @media(max-width:620px) {
-  .portrait-section {
-  grid-template-columns:minmax(0,1fr);
-  text-align:center;
-  max-width:460px;
-  gap:28px}
-.portrait-caption>p:last-child {
-  font-size:27px;
-  margin-top:15px}
-.couple-portrait {
-  max-width:340px;
-  width:100%;
-  margin:auto}
-.portrait-caption h2 {
-  font-size:38px}
 .guest-controls button {
   font-size:12px;
   padding:7px 10px}
@@ -2023,10 +1955,6 @@ html[lang="te"] .hero-names {
   top:calc(50% + 10px)}
 html[lang="te"] .hero-names .eyebrow {
   font-size:9px}
-html[lang="te"] .portrait-caption h2 {
-  font-size:28px}
-html[lang="te"] .portrait-caption>p:last-child {
-  font-size:23px}
 html[lang="te"] .event-intro,html[lang="te"] .evening-title {
   font-size:22px}
 html[lang="te"] .event h3 {
@@ -2041,23 +1969,11 @@ html[lang="te"] .dusk-transition>p {
 @media print {
   .guest-controls {
   display:none}
-.portrait-section {
-  opacity:1!important;
-  transform:none!important;
-  break-inside:avoid;
-  padding:20px}
-.couple-portrait {
-  max-width:240px}
 }
 
 
 
 /* Quiet details: an overnight timeline and a guest-triggered blessing. */
-.personal-note {
-  font:17px/1.8 var(--sans)!important;
-  max-width:34em;
-  margin:24px 0;
-  color:var(--muted)}
 
 .overnight-timeline {
   list-style:none;
@@ -2273,9 +2189,6 @@ html[lang=te] .midnight-marker strong {
 .midnight-marker {
   padding:10px 0;
   border-block:1px dashed var(--line)}
-.personal-note {
-  font-size:15px!important;
-  margin-inline:auto}
 .timeline-note {
   max-width:27em;
   margin-inline:auto}
@@ -2570,25 +2483,7 @@ body.printing-card .card-rule {
 .photo-album-button:hover {
   background:#ffffff0a!important}
 
-/* Keep the groom’s full parent names legible at every width. */
-.parents .parent-names {font-size:clamp(24px,3.3vw,36px);line-height:1.45;overflow-wrap:anywhere}
-.parents .parent-names span {display:block}
-.parents .parent-names i {display:block;padding:2px 0}
-html[lang="te"] .parents .parent-names {font-size:clamp(23px,3vw,32px);line-height:1.8}
-@media(max-width:620px){.parents .parent-names{font-size:clamp(22px,6vw,29px)}}
-
-/* Traditional card artwork and individually stacked parent names. */
-.card-deities { display:block; width:min(100%, 440px); height:auto; margin:18px auto 10px; border:1px solid #c7a569; }
-.card-parent-line span, .card-signoff strong span { display:block; }
-.card-signoff strong { display:block; }
-.groom-family { margin-top: 24px; }
-.card-family { margin-top: 14px; }
-.card-family small { display: block; margin-bottom: 3px; }
-body.printing-card .card-family { margin-top: 7px; }
-@media (max-width:620px) { .card-deities { margin:12px auto 8px; } }
-@media print { .card-deities { width:270px; margin:6px auto; } }
-
-/* Talambralu rice follows the reception-to-wedding scroll transition. */
+/* Rice falls between the two celebrations. */
 .talambralu-shower { display:none; position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
 .motion-ready .talambralu-shower { display:block; }
 .talambralu-shower i {
@@ -2607,7 +2502,7 @@ body.printing-card .card-family { margin-top: 7px; }
 .english-card h2 {font:clamp(30px,4vw,39px)/1.25 var(--serif);margin:18px 0 7px}
 .english-card .card-subtitle {font:11px/1.5 var(--sans);letter-spacing:.16em;color:#9a743c}
 .english-card .card-name {font:clamp(30px,4vw,39px)/1.25 var(--serif)}
-.english-card .card-with {margin:9px auto}
+
 .english-card .card-parent-line span,.english-card .card-signoff strong span {display:block}
 .ritual-guide {max-width:980px;margin:0 auto;padding:85px 36px 95px;text-align:center}
 .ritual-guide h2 {font:clamp(36px,5vw,56px)/1.1 var(--serif);color:var(--wine)}
@@ -2628,3 +2523,144 @@ body.printing-card .card-family { margin-top: 7px; }
 .ritual-intro,.ritual-list details p {color:#e2d3c6}
 .ritual-list details {border-color:#a18a70}
 .ritual-list summary span,.ritual-list summary::after {color:#d5b77e}
+
+.closing .host-signature span {
+  display: block;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+
+/* The invitation panel opens like the two halves of the printed card. */
+.invitation-panel {
+  width: min(93%, 660px);
+  margin: clamp(32px, 7vw, 84px) auto;
+}
+.invitation-panel .subhalekha {
+  margin: 0;
+  padding: clamp(20px, 5vw, 46px) clamp(18px, 4vw, 42px);
+}
+html[lang=en] .invitation-panel :is(.card-invocation, .card-greeting)[lang=te],
+html[lang=te] .invitation-panel :is(.card-invocation, .card-greeting)[lang=en] {
+  display: none;
+}
+.motion-ready .invitation-panel:not(.is-revealed) { clip-path: inset(0 50%); }
+.motion-ready .invitation-panel.is-revealed {
+  animation: open-card 1.45s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes open-card {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+.card-toranam {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin: 0 auto 8px;
+}
+.card-invocation { color: #73552a; }
+.card-invocation[lang=en], .card-greeting[lang=en] {
+  font: clamp(15px, 2.4vw, 21px)/1.5 Georgia, serif;
+}
+.card-invocation[lang=en] { font-size: clamp(13px, 2vw, 17px); }
+.card-deities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 530px);
+  aspect-ratio: 1920 / 819;
+  margin: 16px auto 8px;
+  border: 1px solid #c7a569;
+}
+/* The source image's three arches are Ganesh, Venkateswara, Shiva. */
+.card-deities span {
+  background: url(../images/divine-blessings.webp) 100% center / 300% 100% no-repeat;
+}
+.card-deities span:nth-child(2) { background-position: 0 center; }
+.card-deities span:nth-child(3) { background-position: 50% center; }
+.subhalekha .card-welcome {
+  font: 600 clamp(16px, 4.7vw, 28px)/1.6 'Telugu Sangam MN','Nirmala UI',sans-serif;
+  color: var(--wine);
+  letter-spacing: 0;
+  margin: 0;
+}
+.card-salutation { margin: 14px auto; text-wrap: balance; }
+.card-greeting[lang=en] .card-name {
+  font: clamp(32px, 6vw, 48px)/1.16 Invitation, Georgia, serif;
+}
+.card-greeting .card-with { margin: 5px 0; font-size: .92em; color: #78562a; }
+.bride-parents {
+  margin: 10px auto 0;
+  color: #703d20;
+  text-wrap: balance;
+  font-size: clamp(14px, 2.2vw, 18px);
+}
+.card-greeting[lang=en] .bride-parents { font-style: italic; }
+.card-greeting .card-invitation-copy {
+  font-size: 1em;
+  margin: 24px auto 0;
+  text-wrap: balance;
+}
+.card-signoff strong span { display: block; }
+.card-family { margin-top: 14px; }
+
+@media screen {
+  .motion-ready .event.is-revealed .wedding-veil {
+    animation: silk-sweep 1.65s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes silk-sweep {
+    from { transform: translate(0,0); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+    to { transform: translate(105%,70%); clip-path: polygon(55% 0,100% 0,100% 100%,0 100%); }
+  }
+  .reception-stage { border: 1px solid #dfbc803d; }
+  .reception-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: url(../images/toranam.svg) repeat-x center top / 110px auto;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .motion-ready .reception.is-revealed .reception-stage::after {
+    animation: garland-fall 1.55s ease-in-out both;
+  }
+  @keyframes garland-fall {
+    0% { top: 0; opacity: 0; }
+    15%,80% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  .reception .ceremony-time { margin-bottom: 0; }
+  .event .event-date, .event .event-location span { font-size: clamp(14px, 1.8vw, 17px); }
+  .event .event-heading { text-align: center; }
+  .wedding .event-details .eyebrow { color: #815d29; }
+  .wedding .event-note { color: var(--wine); }
+  .closing .card-rule { color: #ddbd88; }
+  .closing h2 { text-wrap: balance; }
+  .closing p.host-signature {
+    font-size: clamp(23px, 3.4vw, 36px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .host-signature span:nth-child(3) { margin-top: .6em; }
+  .closing .blessing-button, .closing #blessing-response, .closing .display-options,
+  .closing #motion-toggle { color: #f0d5a6; }
+}
+@media print {
+  .invitation-panel { clip-path: none !important; animation: none !important; }
+  body.printing-card .subhalekha { padding: 22px 18px; }
+  body.printing-card .card-deities {
+    width: 265px;
+    margin: 5px auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body.printing-card .card-toranam { width: 220px; margin: auto; }
+  body.printing-card .card-welcome { font-size: 16px; }
+  body.printing-card .card-salutation, body.printing-card .card-invitation-copy,
+  body.printing-card .card-event, body.printing-card .card-rule,
+  body.printing-card .card-venue, body.printing-card .card-signoff { margin: 10px auto; }
+  body.printing-card .card-greeting, body.printing-card .bride-parents,
+  body.printing-card .card-invocation { font-size: 14px; line-height: 1.45; }
+  body.printing-card .card-greeting .card-name { font-size: 24px; line-height: 1.3; }
+  body.printing-card .bride-parents { margin-top: 4px; }
+}
