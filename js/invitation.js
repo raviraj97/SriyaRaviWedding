@@ -52,9 +52,9 @@
 
   // One timebase for autoplay, replay and manual scrolling, in seconds.
   const doorDuration = 2.25;
-  const infinityDuration = 4;
+  const infinityDuration = 3;
   const hold = .275;
-  const namesDuration = 3;
+  const namesDuration = 2;
   const namesStart = doorDuration + infinityDuration + hold;
   const totalDuration = namesStart + namesDuration;
   let enabled = true;
@@ -140,16 +140,18 @@
       grain.style.opacity=String(3*travel*(1-travel));
       grain.style.transform=`translate3d(${drift*travel}px,${(duskBox.height+24)*travel}px,0) rotate(${turn+125*travel}deg)`;
     });
-    root.classList.toggle('past-intro',chapter.getBoundingClientRect().bottom<h*.55);
+    // Wait until the family names have cleared the fixed mobile shortcuts.
+    const welcomeBox = welcome.getBoundingClientRect();
+    root.classList.toggle('past-intro', welcomeBox.bottom <= h - 24);
     document.querySelectorAll('.mobile-shortcuts a').forEach(link=>{const box=document.getElementById(link.dataset.section).getBoundingClientRect();if(box.top<h*.55&&box.bottom>h*.3)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    if(closing.getBoundingClientRect().top<h*.85)closing.classList.add('is-revealed');
+    const closingTop = closing.getBoundingClientRect().top;
+    if (closingTop < h * .85) closing.classList.add('is-revealed');
     if (!enabled) return;
     const progress = manual ?? clamp(-chapter.getBoundingClientRect().top / Math.max(1, releasePoint()));
     if (progress < 1 || current !== 1) paint(progress);
-    muggu.style.setProperty('--draw', clamp((h * .94 - welcome.getBoundingClientRect().top) / (h * .48)));
-    for (const section of [welcome, closing]) {
-      section.style.setProperty('--section-progress', clamp((h * .95 - section.getBoundingClientRect().top) / (h * .42)));
-    }
+    muggu.style.setProperty('--draw', clamp((h * .94 - welcomeBox.top) / (h * .48)));
+    welcome.style.setProperty('--section-progress', clamp((h * .95 - welcomeBox.top) / (h * .42)));
+    closing.style.setProperty('--section-progress', clamp((h * .95 - closingTop) / (h * .42)));
     events.forEach(event=>{const box=event.querySelector('.event-stage').getBoundingClientRect();if(box.top<h*.82&&box.bottom>0)event.classList.add('is-revealed');});
   }
   events.forEach(event=>event.addEventListener('focusin',()=>event.classList.add('is-revealed')));

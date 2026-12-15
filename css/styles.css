@@ -1373,23 +1373,25 @@ to {
   margin-left:auto;
   margin-right:auto}
 .parents {
-  margin-top:38px}
+  margin-top:clamp(22px, 3vw, 30px)}
 .family-ornament {
   display:block;
   color:var(--gold);
   font:30px/1 var(--serif);
-  margin-bottom:20px}
+  margin-bottom:14px}
 .parents .eyebrow {
   font-size:10px;
   letter-spacing:1.5px;
   margin-bottom:12px}
 .parents .parent-names {
-  font:39px/1.2 var(--serif);
+  font:clamp(18px, 14px + 1.15vw, 27px)/1.5 var(--serif);
   color:var(--wine)}
-.parent-names i {
-  font:italic .65em Georgia,serif;
-  color:var(--gold);
-  padding:0 8px}
+.parent-names span {
+  display:block;
+  text-wrap:balance;
+  overflow-wrap:anywhere}
+.groom-family {
+  margin-top:clamp(14px, 2vw, 20px)}
 
 .night-story {
   background:#301826;
@@ -1672,8 +1674,6 @@ html:not(.motion-ready) .door-chapter {
   padding:65px 24px 70px}
 .welcome p {
   font-size:15px}
-.parents .parent-names {
-  font-size:36px}
 .section-title {
   padding-bottom:45px}
 .event,.event:last-child {
@@ -1970,7 +1970,8 @@ html[lang="te"] .ceremony-time,html[lang="te"] .countdown span {
   font-family:Invitation,Georgia,serif}
 
 html[lang="te"] .parents .parent-names {
-  font-size:32px}
+  font-size:clamp(17px, 13px + 1vw, 24px);
+  line-height:1.7}
 html[lang="te"] .dusk-transition>p {
   font-size:26px;
   line-height:1.8;
@@ -2570,13 +2571,6 @@ body.printing-card .card-rule {
 .photo-album-button:hover {
   background:#ffffff0a!important}
 
-/* Keep the groom’s full parent names legible at every width. */
-.parents .parent-names {font-size:clamp(24px,3.3vw,36px);line-height:1.45;overflow-wrap:anywhere}
-.parents .parent-names span {display:block}
-.parents .parent-names i {display:block;padding:2px 0}
-html[lang="te"] .parents .parent-names {font-size:clamp(23px,3vw,32px);line-height:1.8}
-@media(max-width:620px){.parents .parent-names{font-size:clamp(22px,6vw,29px)}}
-
 /* Traditional card artwork and individually stacked parent names. */
 .card-deities {
   display: grid;
@@ -2618,23 +2612,26 @@ html[lang="te"] .parents .parent-names {font-size:clamp(23px,3vw,32px);line-heig
 .card-signoff strong span { display: block; }
 .card-family { margin-top: 14px; }
 
-.groom-family { margin-top: 24px; }
 .welcome .welcome-couple {
+  display: grid;
+  justify-items: center;
+  row-gap: .08em;
   margin-top: 18px;
-  font: clamp(30px, 4.5vw, 44px)/1.45 var(--serif);
+  font: clamp(30px, 4.5vw, 44px)/1.25 var(--serif);
   color: var(--wine);
 }
 .welcome-couple i {
   color: #805f2a;
   font: italic .6em Georgia, serif;
 }
-.welcome .bride-parents { margin-top: 10px; }
+.welcome .bride-parents {
+  margin-top: 12px;
+  font-size: clamp(14px, 12px + .5vw, 15px);
+  line-height: 1.65;
+}
 #welcome-title { text-wrap: balance; }
 html[lang=te] .welcome-couple i { font: .65em var(--sans); }
 html[lang=te] .welcome .bride-parents { font-style: normal; }
-@media (max-width: 440px) {
-  .welcome-couple i { display: block; }
-}
 
 /* Talambralu rice follows the reception-to-wedding scroll transition. */
 .talambralu-shower { display:none; position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
