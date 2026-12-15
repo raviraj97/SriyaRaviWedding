@@ -40,7 +40,9 @@
   const morphStage = document.querySelector('#morph-symbol');
   const morphAmp = document.querySelector('#morph-amp');
   const initials = [...chapter.querySelectorAll('.name-initial')];
-  const panel = document.querySelector('.invitation-panel');
+  const portrait = document.querySelector('.portrait-section');
+  const welcome = document.querySelector('.welcome');
+  const muggu = welcome.querySelector('.muggu');
   const closing = document.querySelector('.closing');
   const events = [...document.querySelectorAll('.event')];
   const talambraluGrains = [...document.querySelectorAll('.talambralu-shower i')];
@@ -55,7 +57,7 @@
   const namesDuration = 3;
   const namesStart = doorDuration + infinityDuration + hold;
   const totalDuration = namesStart + namesDuration;
-  let enabled = !motion.matches;
+  let enabled = true;
   let frame = 0, playFrame = 0, introTimer = 0;
   let manual = null, current = 0, introCancelled = false;
   let savedScrollBehavior = null;
@@ -101,6 +103,7 @@
     const turn = phase(seconds, doorDuration, infinityDuration * .46);
     const join = phase(seconds, doorDuration + infinityDuration * .46, infinityDuration * .54);
     const names = (seconds - namesStart) / namesDuration;
+    chapter.classList.toggle('is-revealing', names > 0);
     const split = phase(names, 0, .37);
     const travel = phase(names, .37, .57);
     const glyph = phase(names, .94, .06);
@@ -124,7 +127,7 @@
 
   function update(){
     frame=0;const h=innerHeight;
-    if (panel.getBoundingClientRect().top < h * .88) panel.classList.add('is-revealed');
+    if (portrait.getBoundingClientRect().top < h * .87) portrait.classList.add('is-revealed');
     const dusk=document.querySelector('.dusk-transition'),duskBox=dusk.getBoundingClientRect();
     const nightProgress=clamp((h*.9-duskBox.top)/(duskBox.height+h*.25));
     dusk.style.setProperty('--dusk',enabled?nightProgress:1);
@@ -143,7 +146,10 @@
     if (!enabled) return;
     const progress = manual ?? clamp(-chapter.getBoundingClientRect().top / Math.max(1, releasePoint()));
     if (progress < 1 || current !== 1) paint(progress);
-    closing.style.setProperty('--section-progress', clamp((h * .95 - closing.getBoundingClientRect().top) / (h * .42)));
+    muggu.style.setProperty('--draw', clamp((h * .94 - welcome.getBoundingClientRect().top) / (h * .48)));
+    for (const section of [welcome, closing]) {
+      section.style.setProperty('--section-progress', clamp((h * .95 - section.getBoundingClientRect().top) / (h * .42)));
+    }
     events.forEach(event=>{const box=event.querySelector('.event-stage').getBoundingClientRect();if(box.top<h*.82&&box.bottom>0)event.classList.add('is-revealed');});
   }
   events.forEach(event=>event.addEventListener('focusin',()=>event.classList.add('is-revealed')));
@@ -173,12 +179,13 @@
   function playOpening() {
     stopPlay();
     if (!enabled) setMotion(true);
+    const from = current >= 1 ? 0 : current;
     let start;
     savedScrollBehavior = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
     function tick(time) {
       if (start === undefined) start = time;
-      manual = clamp((time - start) / (totalDuration * 1000));
+      manual = clamp(from + (time - start) / (totalDuration * 1000));
       window.scrollTo(0, releasePoint() * manual);
       queue();
       if (manual < 1) playFrame = requestAnimationFrame(tick);
@@ -205,16 +212,35 @@
     paint(1);
   });
   addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('pageshow',queue);
-  // Start the door on every fresh visit; guests can turn motion off with the visible control.
-  sync();queue();
-  function startIntro(){
-    if(!enabled || scrollY>80)return;
-    const art=new Image();
-    art.src=new URL('images/doorway.jpg',document.baseURI).href;
-    const begin=()=>{if(!introCancelled&&enabled&&scrollY<80)introTimer=setTimeout(playOpening,650);};
-    if(art.decode)art.decode().then(begin,begin);else if(art.complete)begin();else{art.onload=begin;art.onerror=begin;}
+  // Show the closed doorway first, even if the page loads in a background tab.
+  const art = new Image();
+  art.src = 'images/doorway.jpg';
+  const artReady = art.decode ? art.decode().catch(() => {}) : Promise.resolve();
+  function startIntro() {
+    if (document.hidden || introCancelled || !enabled || current >= 1) return;
+    clearTimeout(introTimer);
+    introTimer = setTimeout(playOpening, 650);
   }
-  if(document.readyState==='complete')startIntro();else addEventListener('load',startIntro,{once:true});
+  sync();
+  paint(0);
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      stopPlay();
+      manual = null;
+      introCancelled = false;
+      paint(0);
+    }
+    artReady.then(startIntro);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (introCancelled || current >= 1 || !enabled) return;
+    if (document.hidden) {
+      stopPlay();
+      manual = null;
+    } else {
+      artReady.then(startIntro);
+    }
+  });
 
   // Compare instants in Hyderabad time regardless of the guest's time zone.
   const countdownSection = document.querySelector('.countdown-section');
@@ -310,17 +336,6 @@
     petalTimer=setTimeout(()=>petals.replaceChildren(),3300);
   });
   const traditionalDialog=document.querySelector('#traditional-dialog');
-  // Share the same greeting between the scrolling invitation and printable cards.
-  const greeting = panel.querySelector('.subhalekha');
-  traditionalDialog.querySelectorAll('.subhalekha').forEach(card => {
-    const copy = greeting.cloneNode(true);
-    const deities = copy.querySelector('.card-deities');
-    if (card.lang === 'te') deities.setAttribute('aria-label', telugu[deities.getAttribute('aria-label')]);
-    copy.querySelectorAll('.card-invocation, .card-greeting').forEach(part => {
-      if (part.lang !== card.lang) part.remove();
-    });
-    card.prepend(...copy.children);
-  });
   let bodyOverflow='';
   const cardTelugu=document.querySelector('.subhalekha[lang="te"]');
   const cardEnglish=document.querySelector('.english-card');

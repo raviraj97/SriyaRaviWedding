@@ -1,7 +1,8 @@
 /* Keep the leaves registered to the aperture in the carved doorway artwork. */
 html {
   --hero-height: 100vh;
-  --art-width: max(calc(var(--hero-height) * .8003), min(100vw, var(--hero-height) * 0.98));
+  --art-width: max(100vw, calc(var(--hero-height) * .8003));
+  --copy-width: min(var(--art-width), var(--hero-height));
 }
 @supports (height: 100svh) {
   html { --hero-height: 100svh; }
@@ -43,20 +44,8 @@ html {
   pointer-events: none;
   z-index: 2;
 }
-@media (min-aspect-ratio: 98/100) {
-  .door-sticky::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--door-art) center 25% / cover no-repeat;
-    opacity: calc(.13 - .11 * var(--emerge));
-  }
-  .door-stage {
-    mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
-  }
-}
 .opening-title {
-  top: max(26px, calc(50% - var(--art-width) * .45));
+  top: max(72px, calc(50% - var(--copy-width) * .45));
   transform: translateY(-10%);
   width: fit-content;
   margin: 0 auto;
@@ -64,24 +53,27 @@ html {
   background: #fff9eb;
   border: 1px solid #bf9a60;
   color: #74212b;
-  font: 600 clamp(17px, min(8vw, var(--art-width) * .038), 35px)/1.65 'Telugu Sangam MN','Nirmala UI',sans-serif;
+  font: 600 clamp(17px, min(8vw, var(--copy-width) * .038), 35px)/1.65 'Telugu Sangam MN','Nirmala UI',sans-serif;
   letter-spacing: 0;
   z-index: 3;
 }
 .invitation-inside { padding: 0; }
 .inside-copy {
   position: absolute;
-  top: 9%;
-  width: min(96%, 96vw);
+  top: 50%;
+  width: min(96%, 96vw, var(--copy-width) * .43);
 }
-.motion-ready .inside-copy { opacity: calc(var(--reveal, 0) * (1 - var(--emerge))); }
+.motion-ready .inside-copy {
+  transform: translateY(-73%);
+  opacity: calc(var(--reveal, 0) * (1 - var(--emerge)));
+}
 .invitation-title span { display: block; }
 .invitation-title {
-  font: min(7.5vw, var(--art-width) * .034)/1.25 Georgia, serif;
+  font: min(7.5vw, var(--copy-width) * .034)/1.25 Georgia, serif;
   color: var(--wine);
 }
 .invitation-title span:first-child {
-  font: italic 600 min(12vw, var(--art-width) * .055)/1.15 'Snell Roundhand','Apple Chancery','URW Chancery L',var(--serif);
+  font: italic 600 min(12vw, var(--copy-width) * .055)/1.15 'Snell Roundhand','Apple Chancery','URW Chancery L',var(--serif);
 }
 .invitation-title::after, .hand-caption::before {
   content: '';
@@ -94,11 +86,11 @@ html {
 .inside-kicker {
   color: #695342;
   margin: 0;
-  font: 600 clamp(9px, calc(var(--art-width) * .016), 16px)/1.6 var(--sans);
+  font: 600 clamp(9px, calc(var(--copy-width) * .016), 16px)/1.6 var(--sans);
   letter-spacing: .08em;
 }
 html[lang=te] .invitation-title span:first-child {
-  font: 600 calc(var(--art-width) * .043)/1.45 var(--sans);
+  font: 600 calc(var(--copy-width) * .043)/1.45 var(--sans);
 }
 html[lang=te] .inside-kicker { letter-spacing: 0; }
 .door-monogram {
@@ -119,7 +111,7 @@ html[lang=te] .inside-kicker { letter-spacing: 0; }
   position: absolute;
   transform: translate(-50%, -50%);
   color: #90662e;
-  font: calc(var(--art-width) * .048)/1 Georgia,serif;
+  font: calc(var(--copy-width) * .048)/1 Georgia,serif;
 }
 .hero-names, html[lang=te] .hero-names, .motion-ready .hero-names, html:not(.motion-ready) .hero-names {
   top: 49%;
@@ -152,6 +144,8 @@ html[lang=te] .inside-kicker { letter-spacing: 0; }
 .hero-date { margin-top: 1.6svh; color: #675448; }
 .hand-caption { font: italic clamp(16px, 2.45svh, 24px)/1.4 Georgia,serif; color: var(--wine); }
 html[lang=te] .hand-caption { font: 17px/1.55 var(--sans); }
+.motion-ready .hero-names { visibility: hidden; }
+.motion-ready .is-revealing .hero-names { visibility: visible; }
 .motion-ready .rings { opacity: var(--photo, 0); }
 .motion-ready .hero-names :is(.eyebrow, .hero-date, .hand-caption) { opacity: var(--names-text, 0); }
 .motion-ready .hero-names .name-initial { opacity: var(--first-letter-reveal, 0); }
@@ -213,11 +207,14 @@ html:not(.motion-ready) :is(.door-stage, .opening-title, .morph-symbol) { displa
   .hero-date { font-size: 12px; margin: 0; }
   .hand-caption, html[lang=te] .hand-caption { font-size: min(3vw, 4svh); }
   .hero-controls { bottom: 5px; }
-  .inside-copy { top: 14%; }
+  .motion-ready .inside-copy { transform: translateY(-66%); }
 }
 @media print {
   .door-stage, .opening-title, .morph-symbol, .door-sticky::before, .door-sticky::after, .hero-controls { display: none; }
   .motion-ready .door-chapter, .door-sticky { height: auto; }
   .door-sticky .hero-names { position: static; transform: none !important; display: block; }
-  .hero-names * { opacity: 1 !important; }
+  .hero-names, .hero-names * { opacity: 1 !important; visibility: visible !important; }
 }
+
+.forever-emblem { font:clamp(72px,10vw,112px)/.85 Georgia,serif; color:#a57f46; margin-bottom:10px; }
+.forever-caption { font:12px/1.5 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#866b49; margin-bottom:24px; }

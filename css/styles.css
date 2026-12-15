@@ -1397,7 +1397,7 @@ to {
 .celebrations {
   padding:0;
   max-width:none;
-  background:linear-gradient(#40232f, #361b27 70%, #301826)}
+  background:linear-gradient(#361b27, #40232f 68%, #301826)}
 .section-title {
   background:var(--paper);
   padding:0 24px 65px;
@@ -1427,12 +1427,12 @@ to {
   position:relative;
   overflow:hidden;
   text-align:center;
-  background:linear-gradient(#3b202b,#361b27);
+  background:linear-gradient(#421c29,#321a29 45%,#24141f);
   --dusk:1}
 .dusk-wash {
   position:absolute;
   inset:0;
-  background:#3b202b;
+  background:#421c29;
   opacity:calc(1 - var(--dusk));
   pointer-events:none}
 .thread-line {
@@ -1883,6 +1883,55 @@ html:not(.motion-ready) .door-chapter {
   white-space:nowrap;
   border:0}
 
+.portrait-section {
+  max-width:980px;
+  margin:0 auto;
+  padding:90px 36px 35px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:65px}
+.portrait-caption .eyebrow {
+  font-size:11px}
+.portrait-caption h2 {
+  font:clamp(37px,4.4vw,55px)/1.15 var(--serif);
+  color:var(--wine)}
+.portrait-caption>p:last-child {
+  font:30px/1.3 var(--serif);
+  color:var(--wine);
+  margin-top:28px}
+.portrait-caption i {
+  color:var(--gold);
+  font:italic .7em Georgia,serif}
+.couple-portrait {
+  margin:0;
+  padding:10px;
+  border:1px solid #b99960;
+  position:relative;
+  background:#fffaf0}
+.couple-portrait img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  object-fit:contain}
+.couple-portrait figcaption {
+  text-align:center;
+  font:12px/1.5 var(--sans);
+  color:var(--muted);
+  padding:12px 4px 2px;
+  letter-spacing:.8px}
+.motion-ready .portrait-section {
+  opacity:0;
+  transform:translateY(28px)}
+.motion-ready .portrait-section.is-revealed {
+  animation:portrait-arrival 1.2s ease-out both}
+@keyframes portrait-arrival {
+  to {
+  opacity:1;
+  transform:translateY(0)}
+}
+
 html[lang="te"] {
   --serif:'Telugu Sangam MN','Nirmala UI','Gautami',sans-serif;
   --sans:'Telugu Sangam MN','Nirmala UI','Gautami',sans-serif}
@@ -1905,7 +1954,7 @@ html[lang="te"] .hero-names .eyebrow {
 html[lang="te"] .hero-date {
   margin-top:8px}
 
-html[lang="te"] .section-title h2,html[lang="te"] .welcome h2,html[lang="te"] .closing h2 {
+html[lang="te"] .portrait-caption h2,html[lang="te"] .section-title h2,html[lang="te"] .welcome h2,html[lang="te"] .closing h2 {
   font-size:clamp(26px,3.7vw,42px)}
 
 html[lang="te"] .event h3 {
@@ -1937,9 +1986,28 @@ html[lang="te"] .signature {
 .guest-controls {
   right:12px;
   top:14px}
+.portrait-section {
+  gap:28px;
+  padding:65px 24px 25px}
+.portrait-caption h2 {
+  font-size:38px}
 }
 
 @media(max-width:620px) {
+  .portrait-section {
+  grid-template-columns:minmax(0,1fr);
+  text-align:center;
+  max-width:460px;
+  gap:28px}
+.portrait-caption>p:last-child {
+  font-size:27px;
+  margin-top:15px}
+.couple-portrait {
+  max-width:340px;
+  width:100%;
+  margin:auto}
+.portrait-caption h2 {
+  font-size:38px}
 .guest-controls button {
   font-size:12px;
   padding:7px 10px}
@@ -1955,6 +2023,10 @@ html[lang="te"] .hero-names {
   top:calc(50% + 10px)}
 html[lang="te"] .hero-names .eyebrow {
   font-size:9px}
+html[lang="te"] .portrait-caption h2 {
+  font-size:28px}
+html[lang="te"] .portrait-caption>p:last-child {
+  font-size:23px}
 html[lang="te"] .event-intro,html[lang="te"] .evening-title {
   font-size:22px}
 html[lang="te"] .event h3 {
@@ -1969,11 +2041,23 @@ html[lang="te"] .dusk-transition>p {
 @media print {
   .guest-controls {
   display:none}
+.portrait-section {
+  opacity:1!important;
+  transform:none!important;
+  break-inside:avoid;
+  padding:20px}
+.couple-portrait {
+  max-width:240px}
 }
 
 
 
 /* Quiet details: an overnight timeline and a guest-triggered blessing. */
+.personal-note {
+  font:17px/1.8 var(--sans)!important;
+  max-width:34em;
+  margin:24px 0;
+  color:var(--muted)}
 
 .overnight-timeline {
   list-style:none;
@@ -2189,6 +2273,9 @@ html[lang=te] .midnight-marker strong {
 .midnight-marker {
   padding:10px 0;
   border-block:1px dashed var(--line)}
+.personal-note {
+  font-size:15px!important;
+  margin-inline:auto}
 .timeline-note {
   max-width:27em;
   margin-inline:auto}
@@ -2483,86 +2570,14 @@ body.printing-card .card-rule {
 .photo-album-button:hover {
   background:#ffffff0a!important}
 
-/* Rice falls between the two celebrations. */
-.talambralu-shower { display:none; position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
-.motion-ready .talambralu-shower { display:block; }
-.talambralu-shower i {
-  position:absolute; left:var(--x); top:-12px; width:4px; height:10px;
-  border-radius:65% 55% 70% 50%; background:#e8c871; box-shadow:0 0 2px #fff1be;
-  opacity:0; will-change:transform,opacity;
-}
-.dusk-transition>p { z-index:2; }
-@media print { .talambralu-shower { display:none!important; } }
+/* Keep the groom’s full parent names legible at every width. */
+.parents .parent-names {font-size:clamp(24px,3.3vw,36px);line-height:1.45;overflow-wrap:anywhere}
+.parents .parent-names span {display:block}
+.parents .parent-names i {display:block;padding:2px 0}
+html[lang="te"] .parents .parent-names {font-size:clamp(23px,3vw,32px);line-height:1.8}
+@media(max-width:620px){.parents .parent-names{font-size:clamp(22px,6vw,29px)}}
 
-/* Bilingual printable card and concise ritual guide. */
-.card-languages {display:flex;align-items:center;gap:4px;border:1px solid var(--line);padding:2px;border-radius:3px}
-.card-toolbar .card-languages button {min-height:38px;padding:5px 12px;color:var(--muted)}
-.card-toolbar .card-languages button[aria-pressed="true"] {background:var(--wine);color:#fff9ec}
-.english-card {font:16px/1.7 Georgia,serif}
-.english-card h2 {font:clamp(30px,4vw,39px)/1.25 var(--serif);margin:18px 0 7px}
-.english-card .card-subtitle {font:11px/1.5 var(--sans);letter-spacing:.16em;color:#9a743c}
-.english-card .card-name {font:clamp(30px,4vw,39px)/1.25 var(--serif)}
-
-.english-card .card-parent-line span,.english-card .card-signoff strong span {display:block}
-.ritual-guide {max-width:980px;margin:0 auto;padding:85px 36px 95px;text-align:center}
-.ritual-guide h2 {font:clamp(36px,5vw,56px)/1.1 var(--serif);color:var(--wine)}
-.ritual-intro {max-width:650px;margin:20px auto 38px;color:var(--muted);line-height:1.8}
-.ritual-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;text-align:left}
-.ritual-list details {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0}
-.ritual-list summary {position:relative;display:grid;grid-template-columns:1fr 22px;gap:1px 12px;padding-right:6px;cursor:pointer;list-style:none}
-.ritual-list summary::-webkit-details-marker {display:none}
-.ritual-list summary span {font:15px/1.55 'Telugu Sangam MN','Nirmala UI',sans-serif;color:var(--gold)}
-.ritual-list summary strong {grid-column:1;font:24px/1.2 var(--serif);color:var(--wine)}
-.ritual-list summary::after {content:'+';grid-column:2;grid-row:1 / 3;align-self:center;font:25px/1 Georgia,serif;color:var(--gold)}
-.ritual-list details[open] summary::after {content:'−'}
-.ritual-list details p {margin:14px 0 3px;color:var(--muted);font:14px/1.75 var(--sans)}
-@media(max-width:620px){.card-toolbar{flex-wrap:wrap}.card-languages{order:3;width:100%;justify-content:center}.ritual-guide{padding:65px 24px}.ritual-list{grid-template-columns:1fr}}
-@media print {.ritual-guide{display:none!important}}
-/* The ritual guide sits within the dark evening chapter. */
-.ritual-guide h2,.ritual-list summary strong {color:#f7e9ca}
-.ritual-intro,.ritual-list details p {color:#e2d3c6}
-.ritual-list details {border-color:#a18a70}
-.ritual-list summary span,.ritual-list summary::after {color:#d5b77e}
-
-.closing .host-signature span {
-  display: block;
-  color: inherit;
-  padding: 0;
-  font: inherit;
-}
-
-/* The invitation panel opens like the two halves of the printed card. */
-.invitation-panel {
-  width: min(93%, 660px);
-  margin: clamp(32px, 7vw, 84px) auto;
-}
-.invitation-panel .subhalekha {
-  margin: 0;
-  padding: clamp(20px, 5vw, 46px) clamp(18px, 4vw, 42px);
-}
-html[lang=en] .invitation-panel :is(.card-invocation, .card-greeting)[lang=te],
-html[lang=te] .invitation-panel :is(.card-invocation, .card-greeting)[lang=en] {
-  display: none;
-}
-.motion-ready .invitation-panel:not(.is-revealed) { clip-path: inset(0 50%); }
-.motion-ready .invitation-panel.is-revealed {
-  animation: open-card 1.45s cubic-bezier(.4,0,.2,1) both;
-}
-@keyframes open-card {
-  from { clip-path: inset(0 50%); }
-  to { clip-path: inset(0); }
-}
-.card-toranam {
-  display: block;
-  width: min(100%, 520px);
-  height: auto;
-  margin: 0 auto 8px;
-}
-.card-invocation { color: #73552a; }
-.card-invocation[lang=en], .card-greeting[lang=en] {
-  font: clamp(15px, 2.4vw, 21px)/1.5 Georgia, serif;
-}
-.card-invocation[lang=en] { font-size: clamp(13px, 2vw, 17px); }
+/* Traditional card artwork and individually stacked parent names. */
 .card-deities {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2594,7 +2609,7 @@ html[lang=te] .invitation-panel :is(.card-invocation, .card-greeting)[lang=en] {
   text-wrap: balance;
   font-size: clamp(14px, 2.2vw, 18px);
 }
-.card-greeting[lang=en] .bride-parents { font-style: italic; }
+.card-greeting[lang=en] .bride-parents, .welcome .bride-parents { font-style: italic; }
 .card-greeting .card-invitation-copy {
   font-size: 1em;
   margin: 24px auto 0;
@@ -2602,6 +2617,72 @@ html[lang=te] .invitation-panel :is(.card-invocation, .card-greeting)[lang=en] {
 }
 .card-signoff strong span { display: block; }
 .card-family { margin-top: 14px; }
+
+.groom-family { margin-top: 24px; }
+.welcome .welcome-couple {
+  margin-top: 18px;
+  font: clamp(30px, 4.5vw, 44px)/1.45 var(--serif);
+  color: var(--wine);
+}
+.welcome-couple i {
+  color: #805f2a;
+  font: italic .6em Georgia, serif;
+}
+.welcome .bride-parents { margin-top: 10px; }
+#welcome-title { text-wrap: balance; }
+html[lang=te] .welcome-couple i { font: .65em var(--sans); }
+html[lang=te] .welcome .bride-parents { font-style: normal; }
+@media (max-width: 440px) {
+  .welcome-couple i { display: block; }
+}
+
+/* Talambralu rice follows the reception-to-wedding scroll transition. */
+.talambralu-shower { display:none; position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
+.motion-ready .talambralu-shower { display:block; }
+.talambralu-shower i {
+  position:absolute; left:var(--x); top:-12px; width:4px; height:10px;
+  border-radius:65% 55% 70% 50%; background:#e8c871; box-shadow:0 0 2px #fff1be;
+  opacity:0; will-change:transform,opacity;
+}
+.dusk-transition>p { z-index:2; }
+@media print { .talambralu-shower { display:none!important; } }
+
+/* Bilingual printable card and concise ritual guide. */
+.card-languages {display:flex;align-items:center;gap:4px;border:1px solid var(--line);padding:2px;border-radius:3px}
+.card-toolbar .card-languages button {min-height:38px;padding:5px 12px;color:var(--muted)}
+.card-toolbar .card-languages button[aria-pressed="true"] {background:var(--wine);color:#fff9ec}
+.english-card {font:16px/1.7 Georgia,serif}
+.english-card h2 {font:clamp(30px,4vw,39px)/1.25 var(--serif);margin:18px 0 7px}
+.english-card .card-subtitle {font:11px/1.5 var(--sans);letter-spacing:.16em;color:#9a743c}
+.english-card .card-name {font:clamp(30px,4vw,39px)/1.25 var(--serif)}
+.english-card .card-with {margin:5px auto}
+.english-card .card-parent-line span,.english-card .card-signoff strong span {display:block}
+.ritual-guide {max-width:980px;margin:0 auto;padding:85px 36px 95px;text-align:center}
+.ritual-guide h2 {font:clamp(36px,5vw,56px)/1.1 var(--serif);color:var(--wine)}
+.ritual-intro {max-width:650px;margin:20px auto 38px;color:var(--muted);line-height:1.8}
+.ritual-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;text-align:left}
+.ritual-list details {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0}
+.ritual-list summary {position:relative;display:grid;grid-template-columns:1fr 22px;gap:1px 12px;padding-right:6px;cursor:pointer;list-style:none}
+.ritual-list summary::-webkit-details-marker {display:none}
+.ritual-list summary span {font:15px/1.55 'Telugu Sangam MN','Nirmala UI',sans-serif;color:var(--gold)}
+.ritual-list summary strong {grid-column:1;font:24px/1.2 var(--serif);color:var(--wine)}
+.ritual-list summary::after {content:'+';grid-column:2;grid-row:1 / 3;align-self:center;font:25px/1 Georgia,serif;color:var(--gold)}
+.ritual-list details[open] summary::after {content:'−'}
+.ritual-list details p {margin:14px 0 3px;color:var(--muted);font:14px/1.75 var(--sans)}
+@media(max-width:620px){.card-toolbar{flex-wrap:wrap}.card-languages{order:3;width:100%;justify-content:center}.ritual-guide{padding:65px 24px}.ritual-list{grid-template-columns:1fr}}
+@media print {.ritual-guide{display:none!important}}
+/* The ritual guide sits within the dark evening chapter. */
+.ritual-guide h2,.ritual-list summary strong {color:#f7e9ca}
+.ritual-intro,.ritual-list details p {color:#e2d3c6}
+.ritual-list details {border-color:#a18a70}
+.ritual-list summary span,.ritual-list summary::after {color:#d5b77e}
+
+.closing .host-signature span {
+  display: block;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
 
 @media screen {
   .motion-ready .event.is-revealed .wedding-veil {
@@ -2629,24 +2710,10 @@ html[lang=te] .invitation-panel :is(.card-invocation, .card-greeting)[lang=en] {
     15%,80% { opacity: 1; }
     100% { top: 100%; opacity: 0; }
   }
-  .reception .ceremony-time { margin-bottom: 0; }
-  .event .event-date, .event .event-location span { font-size: clamp(14px, 1.8vw, 17px); }
-  .event .event-heading { text-align: center; }
   .wedding .event-details .eyebrow { color: #815d29; }
   .wedding .event-note { color: var(--wine); }
-  .closing .card-rule { color: #ddbd88; }
-  .closing h2 { text-wrap: balance; }
-  .closing p.host-signature {
-    font-size: clamp(23px, 3.4vw, 36px);
-    line-height: 1.45;
-    text-wrap: balance;
-  }
-  .host-signature span:nth-child(3) { margin-top: .6em; }
-  .closing .blessing-button, .closing #blessing-response, .closing .display-options,
-  .closing #motion-toggle { color: #f0d5a6; }
 }
 @media print {
-  .invitation-panel { clip-path: none !important; animation: none !important; }
   body.printing-card .subhalekha { padding: 22px 18px; }
   body.printing-card .card-deities {
     width: 265px;
