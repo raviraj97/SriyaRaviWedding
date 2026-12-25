@@ -170,7 +170,7 @@ html[lang=te] .hand-caption { font: 17px/1.55 var(--sans); }
   opacity: 1;
   border: 1px solid var(--line);
   min-height: 38px;
-  font: 12px/1.45 var(--sans);
+  font: 13px/1.45 var(--sans);
   letter-spacing: normal;
 }
 .hero-controls .scroll-cue { display: none; }
@@ -180,7 +180,7 @@ html:not(.motion-ready) :is(.door-stage, .opening-title, .morph-symbol) { displa
   .hero-names h1 { font-size: clamp(38px, min(12vw, 8svh), 63px); }
   .hero-names h1 > .person-name:last-child { justify-content: center; }
   .hero-controls { column-gap: 5px; }
-  .hero-controls .scroll-cue, .hero-controls .open-button { padding: 4px 8px; font-size: 11px; }
+  .hero-controls .scroll-cue, .hero-controls .open-button { padding: 4px 8px; font-size: 13px; }
   .opening-title { top: max(67px, calc(50% - var(--art-width) * .45)); }
 }
 @media (max-height: 670px) {
@@ -204,7 +204,7 @@ html:not(.motion-ready) :is(.door-stage, .opening-title, .morph-symbol) { displa
   .hero-names h1, html[lang=te] .hero-names h1 { font-size: min(6vw, 11svh); gap: .15em; }
   .hero-names .eyebrow { margin: 0; }
   .hero-names h1 > span:last-child { flex-basis: auto; }
-  .hero-date { font-size: 12px; margin: 0; }
+  .hero-date { font-size: 13px; margin: 0; }
   .hand-caption, html[lang=te] .hand-caption { font-size: min(3vw, 4svh); }
   .hero-controls { bottom: 5px; }
   .motion-ready .inside-copy { transform: translateY(-66%); }
@@ -217,4 +217,4 @@ html:not(.motion-ready) :is(.door-stage, .opening-title, .morph-symbol) { displa
 }
 
 .forever-emblem { font:clamp(72px,10vw,112px)/.85 Georgia,serif; color:#a57f46; margin-bottom:10px; }
-.forever-caption { font:12px/1.5 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#866b49; margin-bottom:24px; }
+.forever-caption { font:13px/1.5 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#866b49; margin-bottom:24px; }

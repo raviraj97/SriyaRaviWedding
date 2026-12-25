@@ -15,6 +15,7 @@
   document.querySelectorAll('[aria-label],[alt]').forEach(el=>{for(const name of ['aria-label','alt']){const value=el.getAttribute(name);if(value&&telugu[value])translationAttributes.push({el,name,value});}});
   function setLanguage(next){
     language=next;document.documentElement.lang=next;
+    holdControlsUntil=performance.now()+500; // The text reflow can move the page.
     translationNodes.forEach(({node,original,key})=>node.textContent=next==='te'?original.replace(key,telugu[key]):original);
     translationAttributes.forEach(({el,name,value})=>el.setAttribute(name,tr(value)));
     const parts=next==='te'?[['సా','యి రవిరాజ్'],['శ్రి','య']]:[['S','ai RaviRaj'],['S','riya']];
@@ -125,8 +126,19 @@
     if (openButton.textContent !== action) openButton.textContent = action;
   }
 
+  // Hide the options while reading down the page; bring them back on scrolling up.
+  let lastScroll = 0, holdControlsUntil = 0;
+  function updateControls() {
+    const y = Math.max(0, scrollY), moved = y - lastScroll;
+    if (y <= releasePoint() + 8 || performance.now() < holdControlsUntil) root.classList.remove('controls-away');
+    else if (Math.abs(moved) < 6) return;
+    else root.classList.toggle('controls-away', moved > 0);
+    lastScroll = y;
+  }
+
   function update(){
     frame=0;const h=innerHeight;
+    updateControls();
     if (portrait.getBoundingClientRect().top < h * .87) portrait.classList.add('is-revealed');
     const dusk=document.querySelector('.dusk-transition'),duskBox=dusk.getBoundingClientRect();
     const nightProgress=clamp((h*.9-duskBox.top)/(duskBox.height+h*.25));
